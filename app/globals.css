@@ -26,14 +26,15 @@ body {
 }
 
 /*
- * Landing page background: Mysore Palace at night.
- * A deep indigo sky that warms into the gold glow of the palace lights.
- * Layers are listed top first.
+ * Landing page background: the facade of the Hawa Mahal, Jaipur.
+ * A dark indigo wash sits over the photo so white text stays readable.
+ * Photo: Chainwit., CC BY-SA 4.0, via Wikimedia Commons (credited on the page).
  */
-.bg-palace-night {
+.bg-hawa-mahal {
   background-color: #0b1026;
   background-image:
-    radial-gradient(ellipse 70% 35% at 50% 105%, rgb(252 211 77 / 0.55), transparent 70%),
-    radial-gradient(ellipse 110% 55% at 50% 110%, rgb(234 88 12 / 0.45), transparent 75%),
-    linear-gradient(to bottom, #0b1026 0%, #1e1b4b 50%, #3b1d4a 78%, #7c2d12 100%);
+    linear-gradient(to bottom, rgb(11 16 38 / 0.6) 0%, rgb(11 16 38 / 0.75) 55%, rgb(11 16 38 / 0.92) 100%),
+    url("/images/hawa-mahal.jpg");
+  background-size: cover;
+  background-position: center top;
 }

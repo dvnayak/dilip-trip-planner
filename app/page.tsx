@@ -28,7 +28,7 @@ const changelog: ChangelogEntry[] = [
       "Gemini API key kept on the server, checked by /api/health",
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
-      "Night-sky landing page with rangoli-inspired art",
+      "Landing page with a photo of the Hawa Mahal and rangoli-inspired art",
       "\"Show me a top destination\" button to check the Gemini connection",
     ],
   },
@@ -36,8 +36,11 @@ const changelog: ChangelogEntry[] = [
 
 export default function Home() {
   return (
-    <main className="bg-palace-night relative flex flex-1 items-center justify-center overflow-hidden px-6 py-24 text-white">
-      {/* Decorative rangoli art, behind everything */}
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0b1026] px-6 py-24 text-white">
+      {/* Photo of the Hawa Mahal, pinned to the window so long plans scroll over it */}
+      <div aria-hidden="true" className="bg-hawa-mahal pointer-events-none fixed inset-0" />
+
+      {/* Decorative rangoli art, over the photo and behind the content */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Rangoli className="absolute bottom-0 left-1/2 w-[150vmin] max-w-none -translate-x-1/2 translate-y-1/2 opacity-20 sm:w-[100vmin]" />
         <Rangoli className="absolute -left-20 -top-20 w-52 opacity-15 sm:-left-28 sm:-top-28 sm:w-80" />
@@ -90,6 +93,17 @@ export default function Home() {
             ))}
           </ol>
         </section>
+
+        <p className="mt-10 text-xs text-white/45">
+          Background: Hawa Mahal, Jaipur. Photo by Chainwit.,{" "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg"
+            className="underline hover:text-white/70"
+          >
+            CC BY-SA 4.0
+          </a>
+          , via Wikimedia Commons.
+        </p>
       </div>
     </main>
   );
