@@ -47,7 +47,7 @@ lists with no Markdown symbols such as #, * or **.
 
 Travelers: ${describeTravelers(trip.travelers)}
 Travel between cities: ${describeMobility(trip.mobility)}
-Interests: ${trip.interests.join(", ")}
+Interests: ${describeInterests(trip.interests)}
 
 Trip details from the form (JSON):
 ${JSON.stringify(trip)}
@@ -75,6 +75,14 @@ export function describeMobility(mobility: Mobility) {
   return `by ${modes} only, where practical; if a leg can't reasonably be done that way, use the best alternative and say why in tips`;
 }
 
+/** The traveller's interests, or a request for a balanced mix. */
+export function describeInterests(interests: TripRequest["interests"]) {
+  if (interests.includes(NO_PREFERENCE)) {
+    return "no particular preference; plan a balanced mix of sights, culture, nature and food";
+  }
+  return interests.join(", ");
+}
+
 /** Turns the form's values into the message we send with the request. */
 export function buildTripPrompt(request: TripRequest) {
   const lines = [
@@ -84,7 +92,7 @@ export function buildTripPrompt(request: TripRequest) {
     `Travelers: ${describeTravelers(request.travelers)}`,
     `Total budget: ${request.budgetINR} INR for the whole group`,
     `Travel between cities: ${describeMobility(request.mobility)}`,
-    `Interests: ${request.interests.join(", ")}`,
+    `Interests: ${describeInterests(request.interests)}`,
   ];
 
   if (request.startCity) {

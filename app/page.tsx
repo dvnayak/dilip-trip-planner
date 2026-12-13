@@ -48,7 +48,7 @@ const changelog: ChangelogEntry[] = [
 
 export default function Home() {
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0b1026] px-6 py-24 text-white">
+    <main className="relative flex flex-1 items-center justify-center overflow-clip bg-[#0b1026] px-6 py-24 text-white">
       {/* Photos of top destinations, pinned to the window so long plans scroll over them */}
       <DestinationSlideshow />
 
@@ -59,7 +59,8 @@ export default function Home() {
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
-      <div className="relative w-full max-w-2xl text-center">
+      {/* Wide enough for form | plan | chat; other blocks stay narrow */}
+      <div className="relative w-full max-w-screen-2xl text-center">
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300 text-shadow-lg">
           AI Developers Workshop
         </p>
@@ -75,9 +76,15 @@ export default function Home() {
 
         <TripForm />
 
-        <DestinationButton />
+        {/* Inspiration below the planner */}
+        <div className="mx-auto mt-6 max-w-2xl">
+          <DestinationButton />
+        </div>
 
-        <section aria-labelledby="changelog" className="mt-16 text-left">
+        <section
+          aria-labelledby="changelog"
+          className="mx-auto mt-16 max-w-2xl text-left"
+        >
           <h2
             id="changelog"
             className="text-sm font-medium uppercase tracking-widest text-white/60"

@@ -10,7 +10,7 @@ export function ItineraryView({
   model: string;
 }) {
   return (
-    <section aria-labelledby="itinerary-title" className="mt-8 text-left">
+    <section aria-labelledby="itinerary-title" className="text-left">
       <h2
         id="itinerary-title"
         className="text-2xl font-semibold tracking-tight text-white"

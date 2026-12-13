@@ -2,7 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MAX_CHAT_MESSAGE_CHARS,
   type Itinerary,
@@ -53,6 +53,13 @@ export function TripChat({
     transport,
   });
   const [input, setInput] = useState("");
+  const listRef = useRef<HTMLOListElement>(null);
+
+  // On wide screens the messages scroll inside the panel: follow the newest text.
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages]);
 
   const busy = status === "submitted" || status === "streaming";
   const tooLong = input.length > MAX_CHAT_MESSAGE_CHARS;
@@ -77,7 +84,7 @@ export function TripChat({
   return (
     <section
       aria-labelledby="trip-chat-title"
-      className="mt-8 rounded-2xl border border-white/15 bg-slate-950/50 p-5 text-left backdrop-blur-sm sm:p-6"
+      className="rounded-2xl border border-white/15 bg-slate-950/50 p-5 text-left backdrop-blur-sm sm:p-6 lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100vh-3rem)] lg:flex-col"
     >
       <h2
         id="trip-chat-title"
@@ -87,7 +94,7 @@ export function TripChat({
       </h2>
       <p className="mt-1 text-sm text-white/60">
         Follow-up questions about this plan. Answers describe changes in
-        words; the cards above stay as planned.
+        words; the plan itself stays as it is.
       </p>
 
       {messages.length === 0 && (
@@ -107,7 +114,10 @@ export function TripChat({
       )}
 
       {messages.length > 0 && (
-        <ol className="mt-4 space-y-3">
+        <ol
+          ref={listRef}
+          className="mt-4 space-y-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1"
+        >
           {messages.map((message) => (
             <li
               key={message.id}

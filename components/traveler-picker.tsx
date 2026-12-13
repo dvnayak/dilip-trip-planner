@@ -31,7 +31,7 @@ export function TravelerPicker({
 
   return (
     <div
-      className={`grid gap-2 rounded-lg border bg-slate-950/50 p-3 sm:grid-cols-3 sm:gap-3 ${
+      className={`grid gap-2 rounded-lg border bg-slate-950/50 p-3 @lg:grid-cols-3 @lg:gap-3 ${
         invalid ? "border-rose-300/60" : "border-white/20"
       }`}
     >

@@ -69,6 +69,8 @@ export const INTERESTS = [
   "Events",
   "Religious & Spiritual",
   "Recreation & Adventure",
+  "Food",
+  "Shopping",
 ] as const;
 
 /** What the trip form sends to POST /api/itinerary. */
@@ -93,8 +95,11 @@ export const TripRequest = z.object({
     .max(100_000_000),
   mobility: Mobility,
   interests: z
-    .array(z.enum(INTERESTS))
-    .min(1, "Pick at least one interest.")
+    .array(z.enum([...INTERESTS, NO_PREFERENCE]))
+    .min(1, "Pick at least one interest, or No preference.")
+    .refine((i) => !(i.includes(NO_PREFERENCE) && i.length > 1), {
+      message: "No preference can't be combined with other interests.",
+    })
     .refine((i) => new Set(i).size === i.length, {
       message: "Each interest can only be picked once.",
     }),
