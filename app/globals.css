@@ -33,7 +33,7 @@ body {
 .bg-hawa-mahal {
   background-color: #0b1026;
   background-image:
-    linear-gradient(to bottom, rgb(11 16 38 / 0.6) 0%, rgb(11 16 38 / 0.75) 55%, rgb(11 16 38 / 0.92) 100%),
+    linear-gradient(to bottom, rgb(11 16 38 / 0.35) 0%, rgb(11 16 38 / 0.5) 55%, rgb(11 16 38 / 0.8) 100%),
     url("/images/hawa-mahal.jpg");
   background-size: cover;
   background-position: center top;

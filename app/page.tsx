@@ -48,13 +48,13 @@ export default function Home() {
       </div>
 
       <div className="relative w-full max-w-2xl text-center">
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
+        <p className="text-sm font-medium uppercase tracking-widest text-amber-300 text-shadow-lg">
           AI Developers Workshop
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-shadow-lg sm:text-5xl">
           India Trip Planner
         </h1>
-        <p className="mt-4 text-lg text-white/75">
+        <p className="mt-4 text-lg text-white/85 text-shadow-lg">
           A multi-agent assistant that plans realistic trips across India.
         </p>
         <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
