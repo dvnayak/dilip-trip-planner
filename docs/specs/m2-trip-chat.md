@@ -1,6 +1,8 @@
 # Spec: Follow-up chat about my itinerary
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
+
+> Later change (2026-12-13): on wide screens the chat now sits beside the plan (Form | Plan | Chat) rather than below it. Everything else in this spec is unchanged.
 
 ## 1. Why
 As a traveller who has just got a day-by-day plan, I want to ask follow-up questions about it, such as "Can day 3 be a rest day?" or "What should my mother avoid in the heat?", so that I can adjust the trip without filling in the form again.
