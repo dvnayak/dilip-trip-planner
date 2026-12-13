@@ -26,15 +26,9 @@ body {
 }
 
 /*
- * Landing page background: the facade of the Hawa Mahal, Jaipur.
- * A dark indigo wash sits over the photo so white text stays readable.
- * Photo: Chainwit., CC BY-SA 4.0, via Wikimedia Commons (credited on the page).
+ * Dark indigo wash over the landing page's destination photos
+ * (components/destination-slideshow.tsx), so white text stays readable.
  */
-.bg-hawa-mahal {
-  background-color: #0b1026;
-  background-image:
-    linear-gradient(to bottom, rgb(11 16 38 / 0.35) 0%, rgb(11 16 38 / 0.5) 55%, rgb(11 16 38 / 0.8) 100%),
-    url("/images/hawa-mahal.jpg");
-  background-size: cover;
-  background-position: center top;
+.bg-photo-wash {
+  background-image: linear-gradient(to bottom, rgb(11 16 38 / 0.35) 0%, rgb(11 16 38 / 0.5) 55%, rgb(11 16 38 / 0.8) 100%);
 }

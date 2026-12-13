@@ -1,4 +1,5 @@
 import { DestinationButton } from "@/components/destination-button";
+import { DestinationSlideshow } from "@/components/destination-slideshow";
 import { TripForm } from "@/components/trip-form";
 import { Rangoli } from "@/components/rangoli";
 
@@ -28,7 +29,7 @@ const changelog: ChangelogEntry[] = [
       "Gemini API key kept on the server, checked by /api/health",
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
-      "Landing page with a photo of the Hawa Mahal and rangoli-inspired art",
+      "Landing page with a slideshow of top destinations and rangoli-inspired art",
       "\"Show me a top destination\" button to check the Gemini connection",
     ],
   },
@@ -37,8 +38,8 @@ const changelog: ChangelogEntry[] = [
 export default function Home() {
   return (
     <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0b1026] px-6 py-24 text-white">
-      {/* Photo of the Hawa Mahal, pinned to the window so long plans scroll over it */}
-      <div aria-hidden="true" className="bg-hawa-mahal pointer-events-none fixed inset-0" />
+      {/* Photos of top destinations, pinned to the window so long plans scroll over them */}
+      <DestinationSlideshow />
 
       {/* Decorative rangoli art, over the photo and behind the content */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -93,17 +94,6 @@ export default function Home() {
             ))}
           </ol>
         </section>
-
-        <p className="mt-10 text-xs text-white/45">
-          Background: Hawa Mahal, Jaipur. Photo by Chainwit.,{" "}
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg"
-            className="underline hover:text-white/70"
-          >
-            CC BY-SA 4.0
-          </a>
-          , via Wikimedia Commons.
-        </p>
       </div>
     </main>
   );
