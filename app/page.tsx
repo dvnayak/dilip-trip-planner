@@ -1,4 +1,4 @@
-import { QuoteButton } from "@/components/quote-button";
+import { DestinationButton } from "@/components/destination-button";
 import { TripForm } from "@/components/trip-form";
 import { Rangoli } from "@/components/rangoli";
 
@@ -29,7 +29,7 @@ const changelog: ChangelogEntry[] = [
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
       "Night-sky landing page with rangoli-inspired art",
-      "\"Inspire me with a quote\" button to check the Gemini connection",
+      "\"Show me a top destination\" button to check the Gemini connection",
     ],
   },
 ];
@@ -60,7 +60,7 @@ export default function Home() {
 
         <TripForm />
 
-        <QuoteButton />
+        <DestinationButton />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2
