@@ -111,9 +111,11 @@ ai-app-starter/
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
 │       ├── itinerary/route.ts # POST /api/itinerary: asks Gemini for a trip plan (server only)
+│       ├── chat/route.ts     # POST /api/chat: streams answers about a plan (server only)
 │       └── destination/route.ts # POST /api/destination: asks Gemini for a top city (server only)
 ├── components/
 │   ├── trip-form.tsx         # The trip form (runs in the browser)
+│   ├── trip-chat.tsx         # Follow-up chat under the plan, using useChat (runs in the browser)
 │   ├── itinerary-view.tsx    # The finished plan: title, summary, days, tips
 │   ├── day-card.tsx          # One day of the plan
 │   ├── destination-button.tsx # "Show me a top destination" button (runs in the browser)
@@ -136,7 +138,7 @@ ai-app-starter/
 └── package.json              # Scripts and dependencies
 ```
 
-**Already installed for later milestones:** the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, `@ai-sdk/google`) for model calls, and [Zod](https://zod.dev) for checking that data has the shape we expect.
+**Already installed for later milestones:** the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, `@ai-sdk/google`, and `@ai-sdk/react` for `useChat`) for model calls, and [Zod](https://zod.dev) for checking that data has the shape we expect.
 
 ## Commands
 
@@ -151,7 +153,7 @@ ai-app-starter/
 
 Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
 
-**📍 Show me a top destination** (on the home page): the friendly way. The button calls `POST /api/destination` on your own server, which asks Gemini for a popular Indian city and its top tourist attractions. Your browser never sees the key.
+**📍 Show me a top destination** (on the home page): the friendly way. The button calls `POST /api/destination` on your own server, which asks Gemini for a popular Indian city, its top tourist attractions and the best time to visit. Your browser never sees the key.
 
 ```mermaid
 sequenceDiagram

@@ -1,5 +1,14 @@
 import type { ItineraryDay } from "@/lib/schemas";
 
+/** An icon for the way the group travels; the model writes the mode freely. */
+function travelIcon(mode: string) {
+  const m = mode.toLowerCase();
+  if (/flight|fly|plane|air/.test(m)) return "✈️";
+  if (/boat|ferry|houseboat|cruise|ship/.test(m)) return "⛴️";
+  if (/train|rail/.test(m)) return "🚆";
+  return "🚗";
+}
+
 /** ₹1,50,000: Indian digit grouping, no paise. */
 const rupees = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -34,7 +43,7 @@ export function DayCard({ day }: { day: ItineraryDay }) {
 
       <p className="mt-3 text-xs text-white/55">
         {travels
-          ? `🚗 ${day.travel.mode}: ${day.travel.from} → ${day.travel.to} · about ${day.travel.hours} ${day.travel.hours === 1 ? "hour" : "hours"}`
+          ? `${travelIcon(day.travel.mode)} ${day.travel.mode}: ${day.travel.from} → ${day.travel.to} · about ${day.travel.hours} ${day.travel.hours === 1 ? "hour" : "hours"}`
           : `📍 Staying in ${day.city}: no intercity travel`}
       </p>
 

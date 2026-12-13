@@ -12,6 +12,17 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M2",
+    title: "Follow-up chat about your trip",
+    changes: [
+      "Ask questions under your itinerary; answers stream in word by word",
+      "POST /api/chat uses streamText with the planner prompt and your plan",
+      "Example questions, a Stop button, and Try again when something fails",
+      "Limits: 2,000 characters per question, last 20 messages, 2,000-token answers",
+      "Trip form: counters for adults, kids and seniors, plus mobility and interest choices",
+    ],
+  },
+  {
     milestone: "M1",
     title: "Day-by-day trip planner",
     changes: [

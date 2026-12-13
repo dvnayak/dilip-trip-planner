@@ -1,14 +1,35 @@
 "use client";
 
 import { useState } from "react";
+import { ChoiceChips } from "@/components/choice-chips";
 import { ItineraryView } from "@/components/itinerary-view";
-import { MAX_TRIP_DAYS, MONTHS, TripRequest } from "@/lib/schemas";
-import type { Itinerary } from "@/lib/schemas";
+import { TravelerPicker } from "@/components/traveler-picker";
+import { TripChat } from "@/components/trip-chat";
+import {
+  INTERESTS,
+  MAX_TRIP_DAYS,
+  MONTHS,
+  NO_PREFERENCE,
+  TRAVEL_MODES,
+  TripRequest,
+} from "@/lib/schemas";
+import type { Itinerary, Mobility, Travelers } from "@/lib/schemas";
+
+const MOBILITY_OPTIONS = [...TRAVEL_MODES, NO_PREFERENCE] as const;
+type Interest = (typeof INTERESTS)[number];
 
 type PlanState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "done"; itinerary: Itinerary; model: string }
+  | {
+      status: "done";
+      itinerary: Itinerary;
+      model: string;
+      /** The checked form values this plan was made from, for the chat. */
+      trip: TripRequest;
+      /** Changes with every new plan, so the chat starts fresh. */
+      planId: number;
+    }
   | { status: "error"; message: string };
 
 type FieldErrors = Partial<Record<keyof TripRequest, string>>;
@@ -30,9 +51,14 @@ export function TripForm() {
   const [startCity, setStartCity] = useState("");
   const [month, setMonth] = useState<string>("");
   const [days, setDays] = useState("");
-  const [travelers, setTravelers] = useState("");
+  const [travelers, setTravelers] = useState<Travelers>({
+    adults: 2,
+    kids: 0,
+    seniors: 0,
+  });
   const [budgetINR, setBudgetINR] = useState("");
-  const [interests, setInterests] = useState("");
+  const [mobility, setMobility] = useState<Mobility>([NO_PREFERENCE]);
+  const [interests, setInterests] = useState<Interest[]>([]);
 
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<PlanState>({ status: "idle" });
@@ -48,6 +74,7 @@ export function TripForm() {
       days: toNumber(days),
       travelers,
       budgetINR: toNumber(budgetINR),
+      mobility,
       interests,
     });
 
@@ -79,7 +106,13 @@ export function TripForm() {
         });
         return;
       }
-      setState({ status: "done", itinerary: data.itinerary, model: data.model });
+      setState({
+        status: "done",
+        itinerary: data.itinerary,
+        model: data.model,
+        trip: parsed.data,
+        planId: Date.now(),
+      });
     } catch {
       setState({
         status: "error",
@@ -187,35 +220,47 @@ export function TripForm() {
             {fieldError("budgetINR")}
           </div>
 
-          <div className="sm:col-span-2">
-            <label className={LABEL} htmlFor="travelers">
-              Travelers
-            </label>
-            <input
-              id="travelers"
-              className={FIELD}
+          <fieldset className="sm:col-span-2">
+            <legend className={LABEL}>Travelers</legend>
+            <TravelerPicker
               value={travelers}
-              onChange={(e) => setTravelers(e.target.value)}
-              placeholder="2 adults, 1 senior (mention any mobility needs)"
-              aria-invalid={Boolean(fieldErrors.travelers)}
+              onChange={setTravelers}
+              invalid={Boolean(fieldErrors.travelers)}
             />
             {fieldError("travelers")}
-          </div>
+          </fieldset>
 
-          <div className="sm:col-span-2">
-            <label className={LABEL} htmlFor="interests">
-              Interests
-            </label>
-            <input
-              id="interests"
-              className={FIELD}
-              value={interests}
-              onChange={(e) => setInterests(e.target.value)}
-              placeholder="Forts, food"
-              aria-invalid={Boolean(fieldErrors.interests)}
-            />
+          <fieldset className="sm:col-span-2">
+            <legend className={LABEL}>
+              Mobility{" "}
+              <span className="normal-case">(travel between cities)</span>
+            </legend>
+            <div className="mt-1">
+              <ChoiceChips
+                options={MOBILITY_OPTIONS}
+                value={mobility}
+                onChange={setMobility}
+                exclusive={NO_PREFERENCE}
+                invalid={Boolean(fieldErrors.mobility)}
+              />
+            </div>
+            {fieldError("mobility")}
+          </fieldset>
+
+          <fieldset className="sm:col-span-2">
+            <legend className={LABEL}>
+              Interests <span className="normal-case">(pick any)</span>
+            </legend>
+            <div className="mt-1">
+              <ChoiceChips
+                options={INTERESTS}
+                value={interests}
+                onChange={setInterests}
+                invalid={Boolean(fieldErrors.interests)}
+              />
+            </div>
             {fieldError("interests")}
-          </div>
+          </fieldset>
         </div>
 
         <button
@@ -242,6 +287,15 @@ export function TripForm() {
           <ItineraryView itinerary={state.itinerary} model={state.model} />
         )}
       </div>
+
+      {/* Outside the live region above, so streamed answers aren't read out word by word */}
+      {state.status === "done" && (
+        <TripChat
+          key={state.planId}
+          trip={state.trip}
+          itinerary={state.itinerary}
+        />
+      )}
     </div>
   );
 }

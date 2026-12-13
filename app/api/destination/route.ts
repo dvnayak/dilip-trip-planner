@@ -30,6 +30,16 @@ const DestinationSchema = z.object({
     )
     .min(3)
     .max(5),
+  bestTimeToVisit: z.object({
+    months: z
+      .string()
+      .min(1)
+      .describe("The best months to visit, as a range, e.g. October to March"),
+    reason: z
+      .string()
+      .min(1)
+      .describe("One short sentence on why: weather, festivals or crowds"),
+  }),
 });
 
 /**
@@ -67,9 +77,9 @@ export async function POST() {
       model: google(GEMINI_MODEL),
       output: Output.object({ schema: DestinationSchema }),
       system:
-        "You are an India travel guide. Suggest one popular tourist city in India and its top tourist attractions. Only name real, well-known places you are confident exist in or near that city. Vary your choice: don't always pick the most famous city.",
-      prompt: `Show me a top destination in ${region}, with 4 of its top tourist attractions.`,
-      maxOutputTokens: 600,
+        "You are an India travel guide. Suggest one popular tourist city in India and its top tourist attractions. Only name real, well-known places you are confident exist in or near that city. Vary your choice: don't always pick the most famous city. Also give the best months of the year to visit and why, accounting for monsoon, summer heat and winter fog; if the city is good year-round, say so.",
+      prompt: `Show me a top destination in ${region}, with 4 of its top tourist attractions and the best time of year to visit.`,
+      maxOutputTokens: 800,
     });
     return Response.json({ ...output, model: GEMINI_MODEL });
   } catch (error) {

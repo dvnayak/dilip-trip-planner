@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 type Attraction = { name: string; description: string };
+type BestTime = { months: string; reason: string };
 
 type DestinationState =
   | { status: "idle" }
@@ -13,6 +14,7 @@ type DestinationState =
       state: string;
       tagline: string;
       attractions: Attraction[];
+      bestTime: BestTime;
       model: string;
     }
   | { status: "error"; message: string };
@@ -34,7 +36,8 @@ export function DestinationButton() {
       if (
         !res.ok ||
         typeof data.city !== "string" ||
-        !Array.isArray(data.attractions)
+        !Array.isArray(data.attractions) ||
+        typeof data.bestTimeToVisit?.months !== "string"
       ) {
         setState({
           status: "error",
@@ -48,6 +51,7 @@ export function DestinationButton() {
         state: data.state,
         tagline: data.tagline,
         attractions: data.attractions,
+        bestTime: data.bestTimeToVisit,
         model: data.model,
       });
     } catch {
@@ -81,6 +85,16 @@ export function DestinationButton() {
               </span>
             </p>
             <p className="mt-1 text-sm text-white/75">{state.tagline}</p>
+            <div className="mt-4 rounded-lg border border-amber-200/25 bg-amber-300/10 px-3 py-2 text-sm">
+              <p className="font-medium text-amber-100">
+                🗓️ Best time to visit: {state.bestTime.months}
+              </p>
+              <p className="mt-0.5 text-white/75">{state.bestTime.reason}</p>
+              <p className="mt-1 text-xs text-white/45">
+                A general guide from the model: check the weather before you
+                book.
+              </p>
+            </div>
             <ul className="mt-4 space-y-2">
               {state.attractions.map((place) => (
                 <li key={place.name} className="text-sm">

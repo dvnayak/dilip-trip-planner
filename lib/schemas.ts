@@ -23,6 +23,54 @@ export const MONTHS = [
 /** Longest trip we plan in one go, so replies stay quick and complete. */
 export const MAX_TRIP_DAYS = 14;
 
+/** Most people of one kind (adults, kids or seniors) we plan for. */
+export const MAX_TRAVELERS_PER_GROUP = 10;
+
+const travelerCount = z
+  .number()
+  .int()
+  .min(0)
+  .max(MAX_TRAVELERS_PER_GROUP, `Up to ${MAX_TRAVELERS_PER_GROUP} of each.`);
+
+/** How many people are going, by age group. */
+export const Travelers = z
+  .object({
+    adults: travelerCount,
+    kids: travelerCount.describe("Children under 12"),
+    seniors: travelerCount.describe("People aged 60 or over"),
+  })
+  .refine((t) => t.adults + t.seniors >= 1, {
+    message: "Add at least one adult or senior.",
+  });
+
+export type Travelers = z.infer<typeof Travelers>;
+
+/** Ways to travel between cities the traveller can pick. */
+export const TRAVEL_MODES = ["Flight", "Train", "Road", "Boat"] as const;
+export const NO_PREFERENCE = "No preference";
+
+/** Either "No preference" on its own, or one or more travel modes. */
+export const Mobility = z
+  .array(z.enum([...TRAVEL_MODES, NO_PREFERENCE]))
+  .min(1, "Pick how you'd like to travel, or No preference.")
+  .refine((m) => !(m.includes(NO_PREFERENCE) && m.length > 1), {
+    message: "No preference can't be combined with other choices.",
+  })
+  .refine((m) => new Set(m).size === m.length, {
+    message: "Each choice can only be picked once.",
+  });
+
+export type Mobility = z.infer<typeof Mobility>;
+
+/** The kinds of trip the traveller can pick from. */
+export const INTERESTS = [
+  "Nature",
+  "Culture & Heritage",
+  "Events",
+  "Religious & Spiritual",
+  "Recreation & Adventure",
+] as const;
+
 /** What the trip form sends to POST /api/itinerary. */
 export const TripRequest = z.object({
   region: z
@@ -37,21 +85,19 @@ export const TripRequest = z.object({
     .int("Days must be a whole number.")
     .min(1, "A trip needs at least 1 day.")
     .max(MAX_TRIP_DAYS, `We plan up to ${MAX_TRIP_DAYS} days at a time.`),
-  travelers: z
-    .string()
-    .trim()
-    .min(2, "Who's travelling? e.g. 2 adults, 1 senior.")
-    .max(200),
+  travelers: Travelers,
   budgetINR: z
     .number({ error: "Enter your total budget in rupees." })
     .int("Budget must be a whole number of rupees.")
     .positive("Budget must be more than zero.")
     .max(100_000_000),
+  mobility: Mobility,
   interests: z
-    .string()
-    .trim()
-    .min(2, "What do you enjoy? e.g. forts, food.")
-    .max(300),
+    .array(z.enum(INTERESTS))
+    .min(1, "Pick at least one interest.")
+    .refine((i) => new Set(i).size === i.length, {
+      message: "Each interest can only be picked once.",
+    }),
 });
 
 export type TripRequest = z.infer<typeof TripRequest>;
@@ -98,3 +144,20 @@ export const Itinerary = z.object({
 
 export type Itinerary = z.infer<typeof Itinerary>;
 export type ItineraryDay = z.infer<typeof Day>;
+
+/** Longest chat message we accept, in characters. */
+export const MAX_CHAT_MESSAGE_CHARS = 2000;
+
+/** How many recent chat messages we send to the model with each question. */
+export const MAX_CHAT_HISTORY = 20;
+
+/**
+ * What the chat sends with every message, so the server (which keeps
+ * nothing between requests) knows which trip is being discussed.
+ */
+export const ChatContext = z.object({
+  trip: TripRequest,
+  itinerary: Itinerary,
+});
+
+export type ChatContext = z.infer<typeof ChatContext>;
