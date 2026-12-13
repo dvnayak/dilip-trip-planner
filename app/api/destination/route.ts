@@ -5,8 +5,14 @@ import {
   MISSING_KEY_MESSAGE,
   describeGeminiError,
   hasGeminiKey,
+  isTimeout,
 } from "@/lib/gemini-errors";
 import { GEMINI_MODEL } from "@/lib/model";
+
+// Give up on Gemini after 20 s and show a friendly message, well before
+// Vercel would stop the function at maxDuration.
+export const maxDuration = 30;
+const GEMINI_TIMEOUT_MS = 20_000;
 
 const DestinationSchema = z.object({
   city: z.string().min(1).describe("The city's name"),
@@ -80,12 +86,13 @@ export async function POST() {
         "You are an India travel guide. Suggest one popular tourist city in India and its top tourist attractions. Only name real, well-known places you are confident exist in or near that city. Vary your choice: don't always pick the most famous city. Also give the best months of the year to visit and why, accounting for monsoon, summer heat and winter fog; if the city is good year-round, say so.",
       prompt: `Show me a top destination in ${region}, with 4 of its top tourist attractions and the best time of year to visit.`,
       maxOutputTokens: 800,
+      abortSignal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
     });
     return Response.json({ ...output, model: GEMINI_MODEL });
   } catch (error) {
     return Response.json(
       { error: describeGeminiError(error) },
-      { status: 502 },
+      { status: isTimeout(error) ? 504 : 502 },
     );
   }
 }

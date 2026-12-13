@@ -17,6 +17,10 @@ export function hasGeminiKey() {
  * request details.
  */
 export function describeGeminiError(error: unknown) {
+  if (isTimeout(error)) {
+    return "Gemini took too long to answer. Please try again.";
+  }
+
   const status =
     typeof error === "object" && error !== null && "statusCode" in error
       ? Number((error as { statusCode?: number }).statusCode)
@@ -32,4 +36,13 @@ export function describeGeminiError(error: unknown) {
     return "Gemini rate limit or quota reached. Wait a minute and try again.";
   }
   return `Gemini call failed${status ? ` (HTTP ${status})` : ""}.`;
+}
+
+/** True when a call was cut off by `AbortSignal.timeout(...)`. */
+export function isTimeout(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { name?: string }).name === "TimeoutError"
+  );
 }

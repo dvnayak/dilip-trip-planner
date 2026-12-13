@@ -28,7 +28,10 @@ facts; give ranges and say they are estimates.`;
 export const SYSTEM_PROMPT = `${PLANNER_PROMPT}
 
 In this app every detail comes from a form and you cannot ask questions:
-if something is unclear, make a sensible assumption and state it in tips.`;
+if something is unclear, make a sensible assumption and state it in tips.
+If you don't know a fact (a travel time, whether a place is open in that
+month, a price), don't make it up: give your best rough estimate, say in
+tips that it needs checking, and prefer well-known places you are sure of.`;
 
 /**
  * For POST /api/chat: the planner, told about the plan the traveller already
