@@ -1,4 +1,5 @@
 import { QuoteButton } from "@/components/quote-button";
+import { TripForm } from "@/components/trip-form";
 import { Rangoli } from "@/components/rangoli";
 
 type ChangelogEntry = {
@@ -9,6 +10,16 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M1",
+    title: "Day-by-day trip planner",
+    changes: [
+      "Trip form: region, starting city, month, days, travellers, budget and interests",
+      "POST /api/itinerary asks Gemini for a plan, checked against the Itinerary Zod schema",
+      "Each day is a card: theme, morning, afternoon, evening, travel and estimated cost",
+      "Costs are shown as estimates, never as quoted prices",
+    ],
+  },
   {
     milestone: "M0",
     title: "Placeholder app live",
@@ -33,7 +44,7 @@ export default function Home() {
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
-      <div className="relative w-full max-w-xl text-center">
+      <div className="relative w-full max-w-2xl text-center">
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
           AI Developers Workshop
         </p>
@@ -44,8 +55,10 @@ export default function Home() {
           A multi-agent assistant that plans realistic trips across India.
         </p>
         <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
-          Coming soon: your trip planner
+          Tell us about your trip and get a day-by-day plan
         </p>
+
+        <TripForm />
 
         <QuoteButton />
 

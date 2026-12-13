@@ -105,17 +105,23 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, quote button, changelog
+│   ├── page.tsx              # The home page: trip form, quote button, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
+│       ├── itinerary/route.ts # POST /api/itinerary: asks Gemini for a trip plan (server only)
 │       └── quote/route.ts    # POST /api/quote: asks Gemini for a quote (server only)
 ├── components/
+│   ├── trip-form.tsx         # The trip form (runs in the browser)
+│   ├── itinerary-view.tsx    # The finished plan: title, summary, days, tips
+│   ├── day-card.tsx          # One day of the plan
 │   ├── quote-button.tsx      # "Inspire me with a quote" button (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   ├── schemas.ts            # Zod shapes: TripRequest (form) and Itinerary (plan)
+│   ├── prompts.ts            # What we tell the model when planning a trip
 │   └── gemini-errors.ts      # Friendly messages for key and model problems
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/
